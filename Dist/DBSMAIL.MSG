@@ -1,0 +1,1956 @@
+
+LEVEL3 {}
+
+ Enter your Activation Code here. This number is 
+ available upon registering your copy of DBSMail.
+ This program will not function properly unless
+ registered. Contact DachshBoard Software on The 
+ Phantom BBS @(214)446-3790, or via Fido-Net 1:124/1209
+ or 1:124/7034. Voice (214)446-2056/(214)783-8466.
+
+ FOR DEMO USE Activation Number MUST BE "DEMO96"
+
+ACTCODE {DEMO96} S 20 Activation Code
+
+ You may want to limit the ability to send DBSMail messages to
+ certain users.  If this is the case, fill this option in
+ with the name of a key.  Only users holding the key named
+ in this option will be allowed to send DBSMail messages.
+
+ If you wish everyone to be able to send DBSMail messages,
+ leave this option blank.
+
+DBSKEY {} S 15 Key required to write DBSMail messages
+
+ You may want to charge users extra for sending DBSMail
+ messages.  The charge you enter here will be added to
+ regular E-mail message charges when users write DBSMail
+ messages.
+
+ If you wish to charge users extra for writing DBSMail messages,
+ enter a surcharge here.  If you want to give users credits
+ for using DBSMail, enter a negative number here, or enter zero
+ for free DBSMail use.
+
+DBSCHG {DBSMail per-message surcharge 0} N -32767 32767
+
+ You may want to limit the ability to include attachments to
+ DBSMail messages to certain users.  If this is the case, fill
+ this option in with the name of a key.  Only users holding
+ the key named in this option will be allowed to include
+ attachments to DBSMail messages.
+
+ If you wish everyone to be able to include attachments to
+ DBSMail messages, leave this option blank.
+
+DBSATKY {} S 15 Key required for DBSMail file attachments
+
+ You may want to charge users extra for attaching files to
+ DBSMail messages.  The charge you enter here will be added to
+ regular E-mail attachment charges when users write DBSMail
+ messages.
+
+ If you wish to charge users extra for attaching files to
+ DBSMail messages, enter a surcharge here.
+
+DBSATCH {DBSMail attachment surcharge 0} N -32767 32767
+
+ You may want to charge users attaching files to DBSMail
+ messages on a per-kilobyte basis.  This way, users will be
+ charged more for attaching larger files.  The charge you
+ enter here will be added to regular E-mail attachment
+ charges when users write DBSMail messages.
+
+ If you wish to charge users per-kilobyte for attaching
+ files to DBSMail messages, enter a surcharge here.
+
+DBSPKCH {DBSMail attachment per-kbyte surcharge 0} N -32767 32767
+
+ You may want to limit the ability to request return
+ receipts for DBSMail messages to certain users.  If this is the
+ case, fill this option in with the name of a key.  Only
+ users holding the key named in this option will be allowed
+ to request return receipts for DBSMail messages.
+
+ If you wish everyone to be able to request return receipts
+ for DBSMail messages, leave this option blank.
+
+DBSRRKY {} S 15 Key required for DBSMail return receipts
+
+ You may want to charge users extra for requesting return
+ receipts when sending DBSMail messages.  The charge you enter
+ here will be added to regular E-mail return receipt charges
+ when users write DBSMail messages.
+
+ If you wish to charge users extra for requesting return
+ receipts when sending DBSMail messages, enter a surcharge here.
+
+DBSRRCH {DBSMail return receipt surcharge 0} N -32767 32767
+
+ Enter the key that is required to use the FREQ
+ option.
+
+FREQKEY {SYSOP} S 15 Key required for FREQing
+
+
+LEVEL4 {}
+
+ In order to identify an address as being sent to a
+ particular exporter, each exporter is identified by a
+ unique prefix.  This prefix may be two or three characters
+ long and consist of letters or numbers only.
+
+ Enter here the prefix you wish the DBSMail exporter to
+ be identified by.
+
+DBSPFX {DBS} S 3 Address prefix for DBSMail exporter
+
+ Each exporter is identified in lists and help messages by a
+ name and/or description.
+
+ Enter here the name you wish to use to identify the DBSMail
+ exporter.
+
+DBSNAM {DBSMail} S 15 Name of DBSMail Exporter
+
+ Each exporter is identified in lists and help messages by a
+ name and description.
+
+ Enter here the description you wish to use to identify the
+ DBSMail exporter.
+
+DBSDSC {DachshBoard Software's DBSMail} S 36 DBSMail exporter desc.
+
+ In some help messages, users may be shown an example
+ address for an exporter.  This example should include the
+ prefix specified in DBSPFX and show a typical address with
+ proper format for DBSMail.
+
+DBSXMP {DBS:Matt McIntosh@1:124/1209} S 39 Example DBS address
+
+ Users may request detailed help on specific exporters.
+ This message will usually explain how to address a message
+ to someone using DBSMail, who your users can expect to 
+ reach, and possibly what charges apply to use of DBSMail, 
+ but you are free to provide whatever message you think 
+ would be most helpful.
+
+DBSHLP {
+DBSMail is DachshBoard Software's FidoNet compatable network 
+software. Many different NetWorks use DBSMail to transport 
+messages.
+
+To send someone a message using DBSMail, you need their address.  
+Once you have their address, you tell the server that this is an 
+DBSMail address by entering "%s:<name>@<address>".
+} T DBSMail help message
+
+ Show log-on message to users. If this question is 
+ answered 'YES' the message in Level 6 Config will 
+ be displayed to each user that logs on that has the 
+ key in LOGMSGOK. Other wise nothing will be displayed 
+ to users logging on.
+
+SHWLOG {Show logon message? YES} B
+
+ Allow invalid fido addresses. If you are running a gateway
+ to the internet you would turn this on it would allow you 
+ to send a mail thru DBS with an address like 
+ "matt@iadfw.net". If you are running ONLY fido style 
+ message thru DBS and all other messages with their mailers
+ the I would stongly suggest that you leave this off.
+
+ALLOWNFD {Allow non-fido formats? NO} B
+
+ Sence you are allowing non-fido style message with your
+ DBSMailer please enter the address to send these non-fido
+ message to.
+
+NONFIDO {1:999/8888} S 28 Address to send non-fido mail?
+
+ Only show logon message to users with this key.
+
+LOGMSGOK {} S 15 Key for logon message
+
+ Select a logging level for DBSMail.  0 is no logging.
+ Bit wise logging levels:
+Def  Val  Description     Def  Value  Description
+ *   1 - Normal messages        128 - Areafix/DMail
+ *   2 - Posted message by *    256 - Files send/rec.
+     4 - Errors in passthru     512 - File transfer 
+     8 - Areafix               1024 - Input hander
+    16 - Exporting mail        2048 - N/A
+    32 - Dial-in/Dial-out  *   4096 - Major errors
+ *  64 - Log Bad Areas         8192 - Seen-by/Route  
+                              16384 - Unzip inf.
+ DEFAULT: 4419
+LOGLVL {Logging Level : 4419} N 0 32767
+
+ Select a logging level for DBSMail.  0 is no logging.
+ Bit wise logging levels:
+Def  Val  Description     Def  Val  Description
+     1 - MHSOUT Logging	 *   128 - FREQs Sent
+     2 - MHSIN Logging 		 
+     4 - BackGround Info
+     8 - 'Status' Info        1024 - FREQ Detail  
+ *  16 - Dupe Infomation      2048 - RESCAN - Area Info
+ *  32 - Unzip/Emsi Extended
+    64 - YOOHOO Information
+		
+
+
+	DEFAULT: 48
+LOGLVL2 {Logging Level 2 : 48} N 0 32767
+
+ Name of the DBSMail log file. Full path suggested.
+
+LOGFILE {DBSMAIL.LOG} S 45 Log file name
+
+ Max. number of charaters to allow in a single row.
+
+MAXMCOLS {Max Charaters per Row : 70} N 0 32767
+
+ Default for outbound mail if not specified in 'Routing'
+
+ CRASH  - Send mail out ASAP.
+ NORMAL - Send mail out at mail hour.
+ HOLD   - Hold mail for system to call in.
+
+ Default this is set to HOLD to prevent LD to calls to 
+ our new DBSMail users. (Please read 'ROUTE' command 
+ information prior to changing this.)
+
+DEFFLV {Default mail type: HOLD} E CRASH NORMAL HOLD 
+
+ Valid systems polling time. Enter the number of seconds
+ between polls all hours of the day, only CRASH systems
+ will be polled all hours others will follow chart for that
+ zone.
+
+ DEFAULT: 600    (5 Minutes.)
+
+AUTOPOLL {Second between system calls: 600} N 300 30000
+
+ DBSMail uses the message id stored in each message
+ for dupe check, how many of these message id's should
+ DBSMail keep in its history file at any given time?
+
+ Remember the higher the number the less often you will
+ see a dupe message.
+
+ Suggestion: 200-300 per area.
+
+ Note: Even set to 30,000 the max this file will get no
+       larger then a few MEGs.
+DUPENUMB {Number of dupes to store: 2000} N 1 30000
+
+ Dial string. This is the string needed to dial the
+ modem. (e.g. 'ATE0M0X4DT' for tone, 'ATE0M0X4DP' pulse)
+
+ This string could be a simple "ATDT", but we suggest the
+ default if you are not having problems with it.
+
+ This string will be place before the phone number in the
+ command string to the modem.
+
+PREDIAL {ATE0M0X4DT} S 19 Dial string
+
+ Post dialing string. (e.g. 'O' originate, 'A' answer)
+
+ Some modems do not like this POSTDIAL string if your 
+ modems are not dialing this may be the cause. You can
+ make this sting empty and most modems will work fine.
+
+ This string will be placed after the phone number in
+ the command string to the modem.
+
+POSTDIAL {O} S 19 Dial string
+
+ This is a second timer for time-out of input routine
+ for DBSMail to assume a <CR> and continue.
+
+ This timer will aid in the EMSI handshake with some 
+ of the harder to work with mailers. If you are not 
+ communicating with a mailer properly and are getting
+ timeouts you might need to move this up or down one at
+ a time to find the right setting for your system.
+
+ DEFAULT: 3
+
+AUTOCR {Auto <CR> timer: 3} N 0 3600
+
+ The DBSMail outbound packets directory is for Fido style 
+ mail to be stored. These files are not TEXT files they 
+ are binary fido style stored messages/packets/mail.
+
+ NOTE: This directory is DBSMail specific and is not used
+       by anyother program or DLL including MHS.
+
+OUTPKTS {DBSMAIL\OUTPKTS} S 39 Outbound packet dir
+
+ Enter the path to DBSMail outbound directory. This 
+ directory is used by DBSMail to keep track of 
+ mail/packets/messages/files that need to be send to other 
+ systems. It does not store the mail itself but only queue
+ files or pointers to mail and mail packets.
+
+ NOTE: This directory is DBSMail specific and is not used
+       by anyother program or DLL including MHS.
+
+OUTBND {DBSMAIL\OUTBOUND} S 39 Outbound directory
+
+ Enter the DBSMail inbound file directory. Used to receive 
+ Fido style files, message, and packets. Also used to 
+ decompress ziped files and toss them into the MHS directory.
+
+ NOTE: This directory is DBSMail specific and is not used
+       by anyother program or DLL including MHS.
+
+INBND {DBSMAIL\INBOUND} S 39 Inbound file dir
+
+ The inbound file directory for MHS files. This directory 
+ should point to the directory used by MHS to import 
+ messages into The Major BBS.
+
+ NOTE: This directory in not only a DBSMail directory it 
+       also needs to be configured within the GALMS.MSG.
+
+MHSIN {DBSMAIL\MHSIN} S 37 Inbound MHS directory
+
+ Enter the outbound MHS Directory that DBSMail should look 
+ for MHS files from you Major BBS MHS program.
+
+ NOTE: This directory in not only a DBSMail directory it 
+       also needs to be configured within the GALMS.MSG.
+
+MHSOUT {DBSMAIL\MHSOUT} S 36 Outbound MHS directory
+
+ Enter the directory that DBSMail will place messages 
+ exported into the MHS outbound directory that are not 
+ a Fido Style message or have been enter wrong.
+
+ This directory can serve many puposes, one of which 
+ is to keep the number of files in the outbound MHS 
+ directory down do that DBSMail will not have to scan
+ thru many bad messages every scan. Another is to most 
+ NON-FIDO messages to another directory so that some
+ other mailer program can have it turn at it..
+
+TSHCAN {DBSMAIL\BADMHS} S 38 MHS reject directory
+
+ This is the default Origin line placed into each message.
+ Origin lines are used to send information about your BBS
+ to the network.. (i.e. Name and Phone number)
+
+ Example: The Phantom, Dallas, Texas (214)446-6897
+
+ORIGIN {Another BBS Running DBSMail for WorldGroup} S 47 Origin Line
+
+ Time between each call if all lines on BBS are busy.
+
+ For example if you have a two line BBS and have mail 
+ going out to 5 systems how long off a time will DBSMail 
+ wait to check if the first two dialing out are done?
+
+KICKOFF {Kicking Intervals: 300} N 1 3000
+
+ WHEN USERS ARE ON-LINE SETTING!!!
+
+ Time within each second of board up time that DBSMail 
+ will use for Tossing mail if needed.
+
+ The higher the number the faster the importing and 
+ tossing, but remember if you set it two high your 
+ users my see a noticable lag in you bbs while DBSMail 
+ is importing or tossing mail.
+
+ Default: 1
+MAXTIMER {Max Timer (in 1/1000 of seconds): 1} N 1 950
+
+ WHEN USERS ARE NOT ON-LINE SETTING!!!
+
+ Time within each second of board up time that DBSMail 
+ will use for Tossing mail if needed.
+
+ The higher the number the faster the importing and 
+ tossing, but remember if you set it two high your 
+ users my see a noticable lag in you bbs while DBSMail 
+ is importing or tossing mail.
+
+ Default: 100
+NONTIMER {Max Timer (in 1/1000 of seconds): 100} N 1 950
+
+ Starting outbound dialing channel.
+ (the lowest channel to dial from)
+
+ THIS OPTIONS IS FOR DIALOUT ONLY! ALL CHANNELS WILL ACCEPT
+ CALLS!
+
+STRTCHN {Starting Channel: 1} H 0 255
+
+ Ending outbound dialing channel.
+ (the highest channel to dial from)
+
+ THIS OPTIONS IS FOR DIALOUT ONLY! ALL CHANNELS WILL ACCEPT
+ CALLS!
+
+ENDCHN {Ending Channel: FF} H 0 255
+
+ Enter a channel to not allow human callers on during
+ the hours noted in the time options below.
+
+ See: BYEBYENH in level 6 for byebye message!
+
+ Default: 0 Disabled
+
+NOCALLCN {No callers allowed: 0} H 0 255
+
+ Enter time to start not allowing call on line above.
+
+NOHSTIME {03:00:00} S 8 Start no human calls
+
+ Enter time to end not allowing call on line above.
+
+NOHETIME {04:00:00} S 8 End no human calls
+
+ Key to allow caller on even when its not allowed..
+
+NOHUMALW {SYSOP} S 30 Key to allow anyway
+
+ EMSI packet flags. 'PLEASE CHECK NODELIST FOR MORE'
+ --------------------------------------------------------
+
+ MN   - ARC Mail not supported!
+ V32  - CCITT V32 9600 bps full duplex
+ V32b - CCITT V32bis 14400 bps full duplex
+ V42  - LAPM error correction with fallback to MNP
+ V42b - CCITT V42bis
+ MNP  - Microcom Networking Protocol error correction
+
+ CM   - Node Accepts mail 24 hours a day
+ MO   - Node does not accept human callers
+
+ This is only a suggestion. You can uncompress ARC,PAK,LZH
+ and anyother type of mail in you cleanup DBSMAILM.BAT file.
+
+FLAGS {V32b,V42b,CM,MN} S 20 Modem Flags
+
+ Highest baud rate supported.
+
+ Note: This is used in a EMSI handshake packet only not as
+       a configeration for your modems.
+
+HIBAUD {Highest Baud Rate: 19200} L 0 2000000000
+
+ An "Allow File" is a list of area _allowed_ to be 
+ requested with a DBSFIX or AREAFIX. Their for if 
+ you are not a HUB you will place NONE in all of these.
+
+ Enter the name of the allow file, feed for that
+ file. Format As follows
+
+ <areaname><white space><discription>
+ <areaname><white space><discription>
+
+ EXAMPLE: FIDONET.NA,1:999/9999
+ALLOW01 {MBBSNET.NA,1214:999/999} S 35 Areafix Allow List
+
+ An "Allow File" is a list of area _allowed_ to be 
+ requested with a DBSFIX or AREAFIX. Their for if 
+ you are not a HUB you will place NONE in all of these.
+
+ Enter the name of the allow file, feed for that
+ file. Format As follows
+
+ <areaname><white space><discription>
+ <areaname><white space><discription>
+
+ EXAMPLE: FIDONET.NA,1:999/9999
+ALLOW02 {NONE} S 35 Areafix Allow List
+
+ An "Allow File" is a list of area _allowed_ to be 
+ requested with a DBSFIX or AREAFIX. Their for if 
+ you are not a HUB you will place NONE in all of these.
+
+ Enter the name of the allow file, feed for that
+ file. Format As follows
+
+ <areaname><white space><discription>
+ <areaname><white space><discription>
+
+ EXAMPLE: FIDONET.NA,1:999/9999
+ALLOW03 {NONE} S 35 Areafix Allow List
+
+ An "Allow File" is a list of area _allowed_ to be 
+ requested with a DBSFIX or AREAFIX. Their for if 
+ you are not a HUB you will place NONE in all of these.
+
+ Enter the name of the allow file, feed for that
+ file. Format As follows
+
+ <areaname><white space><discription>
+ <areaname><white space><discription>
+
+ EXAMPLE: FIDONET.NA,1:999/9999
+ALLOW04 {NONE} S 35 Areafix Allow List
+
+ An "Allow File" is a list of area _allowed_ to be 
+ requested with a DBSFIX or AREAFIX. Their for if 
+ you are not a HUB you will place NONE in all of these.
+
+ Enter the name of the allow file, feed for that
+ file. Format As follows
+
+ <areaname><white space><discription>
+ <areaname><white space><discription>
+
+ EXAMPLE: FIDONET.NA,1:999/9999
+ALLOW05 {NONE} S 35 Areafix Allow List
+
+ An "Allow File" is a list of area _allowed_ to be 
+ requested with a DBSFIX or AREAFIX. Their for if 
+ you are not a HUB you will place NONE in all of these.
+
+ Enter the name of the allow file, feed for that
+ file. Format As follows
+
+ <areaname><white space><discription>
+ <areaname><white space><discription>
+
+ EXAMPLE: FIDONET.NA,1:999/9999
+ALLOW06 {NONE} S 35 Areafix Allow List
+
+ An "Allow File" is a list of area _allowed_ to be 
+ requested with a DBSFIX or AREAFIX. Their for if 
+ you are not a HUB you will place NONE in all of these.
+
+ Enter the name of the allow file, feed for that
+ file. Format As follows
+
+ <areaname><white space><discription>
+ <areaname><white space><discription>
+
+ EXAMPLE: FIDONET.NA,1:999/9999
+ALLOW07 {NONE} S 35 Areafix Allow List
+
+ An "Allow File" is a list of area _allowed_ to be 
+ requested with a DBSFIX or AREAFIX. Their for if 
+ you are not a HUB you will place NONE in all of these.
+
+ Enter the name of the allow file, feed for that
+ file. Format As follows
+
+ <areaname><white space><discription>
+ <areaname><white space><discription>
+
+ EXAMPLE: FIDONET.NA,1:999/9999
+ALLOW08 {NONE} S 35 Areafix Allow List
+
+ An "Allow File" is a list of area _allowed_ to be 
+ requested with a DBSFIX or AREAFIX. Their for if 
+ you are not a HUB you will place NONE in all of these.
+
+ Enter the name of the allow file, feed for that
+ file. Format As follows
+
+ <areaname><white space><discription>
+ <areaname><white space><discription>
+
+ EXAMPLE: FIDONET.NA,1:999/9999
+ALLOW09 {NONE} S 35 Areafix Allow List
+
+ An "Allow File" is a list of area _allowed_ to be 
+ requested with a DBSFIX or AREAFIX. Their for if 
+ you are not a HUB you will place NONE in all of these.
+
+ Enter the name of the allow file, feed for that
+ file. Format As follows
+
+ <areaname><white space><discription>
+ <areaname><white space><discription>
+
+ EXAMPLE: FIDONET.NA,1:999/9999
+ALLOW10 {NONE} S 35 Areafix Allow List
+
+ Please enter Zone,Network,Address,Alias
+
+     1,FidoNet,1:124/1209,N
+
+ * Zone - Zone checked by outbound netmail for 
+  assigning of 'from address' in mail. also 
+  use for informing calling system of your address.
+ * NetWork - The Name of the Network for this zone.
+ * Address - Your Address for netmail in this zone. 
+ * Alias Allowed - Y)es keep alias or N)o convert.
+
+           Note: EACH ADDRESS USED MUST BE LISTED.
+                 failure to do so will result in mail
+                 transfer incomplete.
+ZONEN01 {1,FidoNet,1:999/9999,N} S 38 Zone,Network,Address
+
+     1,FidoNet,1:124/1209,N
+
+ * Zone - Zone checked by outbound netmail for 
+  assigning of 'from address' in mail. also 
+  use for informing calling system of your address.
+ * NetWork - The Name of the Network for this zone.
+ * Address - Your Address for netmail in this zone. 
+ * Alias Allowed - Y)es keep alias or N)o convert.
+
+           Note: EACH ADDRESS USED MUST BE LISTED.
+                 failure to do so will result in mail
+                 transfer incomplete.
+ZONEN02 {1214,MBBSNet,1214:999/999,Y} S 38 Zone,Network,Address
+
+     1,FidoNet,1:124/1209,N
+
+ * Zone - Zone checked by outbound netmail for 
+  assigning of 'from address' in mail. also 
+  use for informing calling system of your address.
+ * NetWork - The Name of the Network for this zone.
+ * Address - Your Address for netmail in this zone. 
+ * Alias Allowed - Y)es keep alias or N)o convert.
+
+           Note: EACH ADDRESS USED MUST BE LISTED.
+                 failure to do so will result in mail
+                 transfer incomplete.
+ZONEN03 {NONE} S 38 Zone,Network,Address
+
+     1,FidoNet,1:124/1209,N
+
+ * Zone - Zone checked by outbound netmail for 
+  assigning of 'from address' in mail. also 
+  use for informing calling system of your address.
+ * NetWork - The Name of the Network for this zone.
+ * Address - Your Address for netmail in this zone. 
+ * Alias Allowed - Y)es keep alias or N)o convert.
+
+           Note: EACH ADDRESS USED MUST BE LISTED.
+                 failure to do so will result in mail
+                 transfer incomplete.
+ZONEN04 {NONE} S 38 Zone,Network,Address
+
+     1,FidoNet,1:124/1209,N
+
+ * Zone - Zone checked by outbound netmail for 
+  assigning of 'from address' in mail. also 
+  use for informing calling system of your address.
+ * NetWork - The Name of the Network for this zone.
+ * Address - Your Address for netmail in this zone. 
+ * Alias Allowed - Y)es keep alias or N)o convert.
+
+           Note: EACH ADDRESS USED MUST BE LISTED.
+                 failure to do so will result in mail
+                 transfer incomplete.
+ZONEN05 {NONE} S 38 Zone,Network,Address
+
+     1,FidoNet,1:124/1209,N
+
+ * Zone - Zone checked by outbound netmail for 
+  assigning of 'from address' in mail. also 
+  use for informing calling system of your address.
+ * NetWork - The Name of the Network for this zone.
+ * Address - Your Address for netmail in this zone. 
+ * Alias Allowed - Y)es keep alias or N)o convert.
+
+           Note: EACH ADDRESS USED MUST BE LISTED.
+                 failure to do so will result in mail
+                 transfer incomplete.
+ZONEN06 {NONE} S 38 Zone,Network,Address
+
+     1,FidoNet,1:124/1209,N
+
+ * Zone - Zone checked by outbound netmail for 
+  assigning of 'from address' in mail. also 
+  use for informing calling system of your address.
+ * NetWork - The Name of the Network for this zone.
+ * Address - Your Address for netmail in this zone. 
+ * Alias Allowed - Y)es keep alias or N)o convert.
+
+           Note: EACH ADDRESS USED MUST BE LISTED.
+                 failure to do so will result in mail
+                 transfer incomplete.
+ZONEN07 {NONE} S 38 Zone,Network,Address
+
+     1,FidoNet,1:124/1209,N
+
+ * Zone - Zone checked by outbound netmail for 
+  assigning of 'from address' in mail. also 
+  use for informing calling system of your address.
+ * NetWork - The Name of the Network for this zone.
+ * Address - Your Address for netmail in this zone. 
+ * Alias Allowed - Y)es keep alias or N)o convert.
+
+           Note: EACH ADDRESS USED MUST BE LISTED.
+                 failure to do so will result in mail
+                 transfer incomplete.
+ZONEN08 {NONE} S 38 Zone,Network,Address
+
+     1,FidoNet,1:124/1209,N
+
+ * Zone - Zone checked by outbound netmail for 
+  assigning of 'from address' in mail. also 
+  use for informing calling system of your address.
+ * NetWork - The Name of the Network for this zone.
+ * Address - Your Address for netmail in this zone. 
+ * Alias Allowed - Y)es keep alias or N)o convert.
+
+           Note: EACH ADDRESS USED MUST BE LISTED.
+                 failure to do so will result in mail
+                 transfer incomplete.
+ZONEN09 {NONE} S 38 Zone,Network,Address
+
+     1,FidoNet,1:124/1209,N
+
+ * Zone - Zone checked by outbound netmail for 
+  assigning of 'from address' in mail. also 
+  use for informing calling system of your address.
+ * NetWork - The Name of the Network for this zone.
+ * Address - Your Address for netmail in this zone. 
+ * Alias Allowed - Y)es keep alias or N)o convert.
+
+           Note: EACH ADDRESS USED MUST BE LISTED.
+                 failure to do so will result in mail
+                 transfer incomplete.
+ZONEN10 {NONE} S 38 Zone,Network,Address
+
+ Enter an hidden AKA for your system
+
+ A Hidden AKA is an address for which you would like 
+ to receive mail as if your address was that hidden 
+ address, if you are that such address you will not 
+ make it a hidden AKA.
+
+HIDEAKA1 {NONE} S 20 Hidden AKA #1
+
+ Enter an hidden AKA for your system
+
+ A Hidden AKA is an address for which you would like 
+ to receive mail as if your address was that hidden 
+ address, if you are that such address you will not 
+ make it a hidden AKA.
+
+HIDEAKA2 {NONE} S 20 Hidden AKA #2
+
+ Enter an hidden AKA for your system
+
+ A Hidden AKA is an address for which you would like 
+ to receive mail as if your address was that hidden 
+ address, if you are that such address you will not 
+ make it a hidden AKA.
+
+HIDEAKA3 {NONE} S 20 Hidden AKA #3
+
+ Nodelist #1,Zone : Enter the nodelist name
+ and the zone that you need from that nodelist.
+
+ (e.g.  [path]<nodelist>,<zone> )
+
+ NOTE: ENTER ZONE ZERO (0) FOR ENTIRE NODELIST
+ 
+NODENO01 {NODELIST,1} S 40 Nodelist Name,Zone
+
+ Enter the uncompress NODEDIFF file that is needed 
+ to update the current NODELIST file above. Do not 
+ include extention. 
+
+ Note: Enter "NONE" if NODEDIFF not supported for
+       this network.
+
+NODEDF01 {NODEDIFF} (NODENO01#NONE) S 41 Nodediff filename
+
+ Starting Time for the above nodelists address
+ NORMAL mail to be sent.
+
+STRTHR01 {03:00} (NODENO01#NONE) S 5 Starting mail hour
+
+ Ending Time for the above nodelists address
+ NORMAL mail to be sent.
+
+ENDHR01 {04:00} (NODENO01#NONE) S 5 Ending mail hour
+
+ Nodelist #2,Zone : Enter the nodelist name
+ and the zone that you need from that nodelist
+
+ (e.g.  [path]<nodelist>,<zone> )
+
+ NOTE: A ZONE MUST BE ENTER!
+
+NODENO02 {NONE} (NODENO01#NONE) S 40 Nodelist Name,Zone
+
+ Enter the uncompress NODEDIFF file that is needed 
+ to update the current NODELIST file above. Do not 
+ include extention. 
+
+ Note: Enter "NONE" if NODEDIFF not supported for
+       this network.
+
+NODEDF02 { } (NODENO02#NONE) S 41 Nodediff filename
+
+ Starting Time for the above nodelists address
+ NORMAL mail to be sent.
+       
+STRTHR02 {04:00} (NODENO02#NONE) S 5 Starting mail hour
+
+ Ending Time for the above nodelists address
+ NORMAL mail to be sent.
+
+ENDHR02 {05:00} (NODENO02#NONE) S 5 Ending mail hour
+
+ Nodelist #3,Zone : Enter the nodelist name
+ and the zone that you need from that nodelist
+
+ (e.g.  [path]<nodelist>,<zone> )
+
+ NOTE: A ZONE MUST BE ENTER!
+ 
+NODENO03 {NONE} (NODENO02#NONE) S 40 Nodelist Name,Zone
+
+ Enter the uncompress NODEDIFF file that is needed 
+ to update the current NODELIST file above. Do not 
+ include extention. 
+
+ Note: Enter "NONE" if NODEDIFF not supported for
+       this network.
+
+NODEDF03 { } (NODENO03#NONE) S 41 Nodediff filename
+
+ Starting Time for the above nodelists address
+ NORMAL mail to be sent.
+
+STRTHR03 {03:00} (NODENO03#NONE) S 5 Starting mail hour
+
+ Ending Time for the above nodelists address
+ NORMAL mail to be sent.
+
+ENDHR03 {04:00} (NODENO03#NONE) S 5 Ending mail hour
+
+ Nodelist #4,Zone : Enter the nodelist name
+ and the zone that you need from that nodelist
+
+ (eg.  [path]<nodelist>,<zone> )
+
+ NOTE: A ZONE MUST BE ENTER!
+ 
+NODENO04 {NONE} (NODENO03#NONE) S 40 Nodelist Name,Zone
+
+ Enter the uncompress NODEDIFF file that is needed 
+ to update the current NODELIST file above. Do not 
+ include extention. 
+
+ Note: Enter "NONE" if NODEDIFF not supported for
+       this network.
+
+NODEDF04 { } (NODENO04#NONE) S 41 Nodediff filename
+
+ Starting Time for the above nodelist's address
+ NORMAL mail to be sent.
+
+STRTHR04 {03:00} (NODENO04#NONE) S 5 Starting mail hour
+
+ Ending Time for the above nodelist's address
+ NORMAL mail to be sent.
+
+ENDHR04 {04:00} (NODENO04#NONE) S 5 Ending mail hour
+
+ Nodelist #5,Zone : Enter the nodelist name
+ and the zone that you need from that nodelist
+
+ (eg.  [path]<nodelist>,<zone> )
+
+ NOTE: A ZONE MUST BE ENTER!
+ 
+NODENO05 {NONE} (NODENO04#NONE) S 40 Nodelist Name,Zone
+
+ Enter the uncompress NODEDIFF file that is needed 
+ to update the current NODELIST file above. Do not 
+ include extention. 
+
+ Note: Enter "NONE" if NODEDIFF not supported for
+       this network.
+
+NODEDF05 { } (NODENO05#NONE) S 41 Nodediff filename
+
+ Starting Time for the above nodelist's address
+ NORMAL mail to be sent.
+
+STRTHR05 {03:00} (NODENO05#NONE) S 5 Starting mail hour
+
+ Ending Time for the above nodelist's address
+ NORMAL mail to be sent.
+
+ENDHR05 {04:00} (NODENO05#NONE) S 5 Ending mail hour
+
+ Nodelist #6,Zone : Enter the nodelist name
+ and the zone that you need from that nodelist
+
+ (eg.  [path]<nodelist>,<zone> )
+
+ NOTE: A ZONE MUST BE ENTER!
+ 
+NODENO06 {NONE} (NODENO05#NONE) S 40 Nodelist Name,Zone
+
+ Enter the uncompress NODEDIFF file that is needed 
+ to update the current NODELIST file above. Do not 
+ include extention. 
+
+ Note: Enter "NONE" if NODEDIFF not supported for
+       this network.
+
+NODEDF06 { } (NODENO06#NONE) S 41 Nodediff filename
+
+ Starting Time for the above nodelist's address
+ NORMAL mail to be sent.
+
+STRTHR06 {03:00} (NODENO06#NONE) S 5 Starting mail hour
+
+ Ending Time for the above nodelist's address
+ NORMAL mail to be sent.
+
+ENDHR06 {04:00} (NODENO06#NONE) S 5 Ending mail hour
+
+ Nodelist #7,Zone : Enter the nodelist name
+ and the zone that you need from that nodelist
+
+ (eg.  [path]<nodelist>,<zone> )
+
+ NOTE: A ZONE MUST BE ENTER!
+ 
+NODENO07 {NONE} (NODENO06#NONE) S 40 Nodelist Name,Zone
+
+ Enter the uncompress NODEDIFF file that is needed 
+ to update the current NODELIST file above. Do not 
+ include extention. 
+
+ Note: Enter "NONE" if NODEDIFF not supported for
+       this network.
+
+NODEDF07 { } (NODENO07#NONE) S 41 Nodediff filename
+
+ Starting Time for the above nodelist's address
+ NORMAL mail to be sent.
+
+STRTHR07 {03:00} (NODENO07#NONE) S 5 Starting mail hour
+
+ Ending Time for the above nodelist's address
+ NORMAL mail to be sent.
+
+ENDHR07 {04:00} (NODENO07#NONE) S 5 Ending mail hour
+
+ Nodelist #8,Zone : Enter the nodelist name
+ and the zone that you need from that nodelist
+
+ (eg.  [path]<nodelist>,<zone> )
+
+ NOTE: A ZONE MUST BE ENTER!
+ 
+NODENO08 {NONE} (NODENO07#NONE) S 40 Nodelist Name,Zone
+
+ Enter the uncompress NODEDIFF file that is needed 
+ to update the current NODELIST file above. Do not 
+ include extention. 
+
+ Note: Enter "NONE" if NODEDIFF not supported for
+       this network.
+
+NODEDF08 { } (NODENO08#NONE) S 41 Nodediff filename
+
+ Starting Time for the above nodelist's address
+ NORMAL mail to be sent.
+
+STRTHR08 {03:00} (NODENO08#NONE) S 5 Starting mail hour
+
+ Ending Time for the above nodelist's address
+ NORMAL mail to be sent.
+
+ENDHR08 {04:00} (NODENO08#NONE) S 5 Ending mail hour
+
+ Nodelist #9,Zone : Enter the nodelist name
+ and the zone that you need from that nodelist
+
+ (eg.  [path]<nodelist>,<zone> )
+
+ NOTE: A ZONE MUST BE ENTER!
+ 
+NODENO09 {NONE} (NODENO08#NONE) S 40 Nodelist Name,Zone
+
+ Enter the uncompress NODEDIFF file that is needed 
+ to update the current NODELIST file above. Do not 
+ include extention. 
+
+ Note: Enter "NONE" if NODEDIFF not supported for
+       this network.
+
+NODEDF09 { } (NODENO09#NONE) S 41 Nodediff filename
+
+ Starting Time for the above nodelist's address
+ NORMAL mail to be sent.
+
+STRTHR09 {03:00} (NODENO09#NONE) S 5 Starting mail hour
+
+ Ending Time for the above nodelist's address
+ NORMAL mail to be sent.
+
+ENDHR09 {04:00} (NODENO09#NONE) S 5 Ending mail hour
+
+ Nodelist #10,Zone : Enter the nodelist name
+ and the zone that you need from that nodelist
+
+ (eg.  [path]<nodelist>,<zone> )
+
+ NOTE: A ZONE MUST BE ENTER!
+ 
+NODENO10 {NONE} (NODENO09#NONE) S 40 Nodelist Name,Zone
+
+ Enter the uncompress NODEDIFF file that is needed 
+ to update the current NODELIST file above. Do not 
+ include extention. 
+
+ Note: Enter "NONE" if NODEDIFF not supported for
+       this network.
+
+NODEDF10 { } (NODENO10#NONE) S 41 Nodediff filename
+
+ Starting Time for the above nodelist's address
+ NORMAL mail to be sent.
+
+STRTHR10 {03:00} (NODENO10#NONE) S 5 Starting mail hour
+
+ Ending Time for the above nodelist's address
+ NORMAL mail to be sent.
+
+ENDHR10 {04:00} (NODENO10#NONE) S 5 Ending mail hour
+
+ Start Channel Group to Sence for incoming Fido Style
+ Mailers.
+
+MAILSG01 {Starting channel to sence: 5} H 0 255
+
+ Number of channels in sencing group 1.
+
+MAILSN01 {Number of channels in group: 255} N 0 255
+
+ Start Channel Group to Sence for incoming Fido Style
+ Mailers.
+
+MAILSG02 {Starting channel to sence: 0} H 0 255
+
+ Number of channels in sencing group 1.
+
+MAILSN02 {Number of channels in group: 0} N 0 255
+
+ Start Channel Group to Sence for incoming Fido Style
+ Mailers.
+
+MAILSG03 {Starting channel to sence: 0} H 0 255
+
+ Number of channels in sencing group 1.
+
+MAILSN03 {Number of channels in group: 0} N 0 255
+
+ Start Channel Group to Sence for incoming Fido Style
+ Mailers.
+
+MAILSG04 {Starting channel to sence: 0} H 0 255
+
+ Number of channels in sencing group 1.
+
+MAILSN04 {Number of channels in group: 0} N 0 255
+
+ Start Channel Group to Sence for incoming Fido Style
+ Mailers.
+
+MAILSG05 {Starting channel to sence: 0} H 0 255
+
+ Number of channels in sencing group 1.
+
+MAILSN05 {Number of channels in group: 0} N 0 255
+
+ Start Channel Group to Sence for incoming Fido Style
+ Mailers.
+
+MAILSG06 {Starting channel to sence: 0} H 0 255
+
+ Number of channels in sencing group 1.
+
+MAILSN06 {Number of channels in group: 0} N 0 255
+
+ Start Channel Group to Sence for incoming Fido Style
+ Mailers.
+
+MAILSG07 {Starting channel to sence: 0} H 0 255
+
+ Number of channels in sencing group 1.
+
+MAILSN07 {Number of channels in group: 0} N 0 255
+
+ Start Channel Group to Sence for incoming Fido Style
+ Mailers.
+
+MAILSG08 {Starting channel to sence: 0} H 0 255
+
+ Number of channels in sencing group 1.
+
+MAILSN08 {Number of channels in group: 0} N 0 255
+
+ Start Channel Group to Sence for incoming Fido Style
+ Mailers.
+
+MAILSG09 {Starting channel to sence: 0} H 0 255
+
+ Number of channels in sencing group 1.
+
+MAILSN09 {Number of channels in group: 0} N 0 255
+
+ Start Channel Group to Sence for incoming Fido Style
+ Mailers.
+
+MAILSG10 {Starting channel to sence: 0} H 0 255
+
+ Number of channels in sencing group 1.
+
+MAILSN10 {Number of channels in group: 0} N 0 255
+
+ Start Channel Group to Sence for incoming Fido Style
+ Mailers.
+
+MAILSG11 {Starting channel to sence: 0} H 0 255
+
+ Number of channels in sencing group 1.
+
+MAILSN11 {Number of channels in group: 0} N 0 255
+
+ Start Channel Group to Sence for incoming Fido Style
+ Mailers.
+
+MAILSG12 {Starting channel to sence: 0} H 0 255
+
+ Number of channels in sencing group 1.
+
+MAILSN12 {Number of channels in group: 0} N 0 255
+
+ Start Channel Group to Sence for incoming Fido Style
+ Mailers.
+
+MAILSG13 {Starting channel to sence: 0} H 0 255
+
+ Number of channels in sencing group 1.
+
+MAILSN13 {Number of channels in group: 0} N 0 255
+
+ Start Channel Group to Sence for incoming Fido Style
+ Mailers.
+
+MAILSG14 {Starting channel to sence: 0} H 0 255
+
+ Number of channels in sencing group 1.
+
+MAILSN14 {Number of channels in group: 0} N 0 255
+
+ Start Channel Group to Sence for incoming Fido Style
+ Mailers.
+
+MAILSG15 {Starting channel to sence: 0} H 0 255
+
+ Number of channels in sencing group 1.
+
+MAILSN15 {Number of channels in group: 0} N 0 255
+
+ Enter ASCII number for cancel sencing at logon time
+ for thouse channels that have it enabled.
+
+	88 = X, 24 = Ctrl-X, 1 = Ctrl-A
+
+CHAR4SNC {ASCII cancel char value: 88} N 0 255
+
+LEVEL6 {}
+
+
+LGNMSG {[0m
+[31mฐฑฒ[37;41m [1m  DBSMail now brings Real-time Fido to WorldGroup  [0;31mฒฑฐ} T Logon Message
+
+
+SENCING {Checking for mailer, <X> or wait 15!!} S 38 Auto Sensing Message
+
+
+ZONEHEAD {[0m
+[32mฎZoneฏ           [1;33mฎNetWorkฏ            ฎAddressฏ     [36mฎStartฏ   ฎEndingฏ A
+[0;32mออออออ  [1;33mออออออออออออออออออ ออออออออออออออออออออ     [36mออออออออ  ออออออออ อ
+} T Zone polling hours header
+
+
+ZONETEXT {[0;1;32m%s [33m%20s %20s     [36m%s  %s %s
+} T Zone text block
+
+
+WELCANS {[0m[2J[1;33;44mฺฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฟ[0m
+[1;33;44mณ  [37mDBSMail Editor - [36m(c)1994,95 DachshBoard Software   [32mUtility Software [33mณ[0m
+[1;33;44mณ                                                                      ณ[0m
+[1;33;44mณ  [31m'?' for help      [0;32;44mOnly real-time fido type mailer for the Major BBS [1;33mณ[0m
+[1;33;44mภฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤู[0m
+} T Welcome Screen ANSI
+
+
+BBSPRMT {[0;1;37m
+BBS Name to look for? } T What BBS PROMPT
+
+
+ADDRPRMT {[0;1;37m
+Address to search for? } T What Address PROMPT
+
+
+SYSPPRMT {[0;1;37m
+Sysop's Name? } T What SysOp PROMPT
+
+
+ADDADDR1 {[0;1;37m
+Enter Address: } T Enter Address PROMPT
+
+
+ADDADDR2 {[0;1;37m
+Does this address take CRASH Mail (Y/N): } T Enter CRASH Mail PROMPT
+
+
+ADDADDR3 {[0;1;37m
+Enter SysOp's Name: } T Enter SysOp PROMPT
+
+
+ADDADDR4 {[0;1;37m
+Enter BBS Name: } T Enter BBS Name PROMPT
+
+
+ADDADDR5 {[0;1;37m
+Enter Phone Number: } T Enter Phone # PROMPT
+
+
+STOPLIST {[0;1;37m
+Stop Listing... } T Stop listing
+
+
+MAINPRMT {[0m
+[1;36mEditor Choice [0;37m([1;33m? for help[0;37m)[1;36m:[0m  } T Editor menu prompt
+
+
+MAINANS {[0m[2J           [1;34mีออออออออออออออออออออออออออออออออออออออออออออออออออออออออออธ
+           ณ                  [35mDBSMail [37mSysOp Editor Menu               [34mณ
+           ณ          [31mCopyright (1994,95) Dachshboard Software        [34mณ
+           ิออออออออออออออออออออออออออออออออออออออออออออออออออออออออออพ
+
+ [0;32mPassword Editing   Phone Number Editing   Nodelist Editing   Route Editing
+ [1;33mAdd:     [36mAP        [33mAdd:     [36mAN            [33mAdd:     [36mANODE     [33mAdd:     [36mAROUTE
+ [33mDelete:  [36mDP        [33mDelete:  [36mDN            [33mDelete:  [36mDNODE     [33mDelete:  [36mDROUTE
+ [33mList:    [36mLP        [33mList:    [36mLN            [33mList:    [36mLNODE     [33mList:    [36mLROUTE
+
+   [0;32mMonitor Utilities        Area Fix Commands  Polling Files (auto polling)
+   [1;33mLine Status:   [36mSTATUS    [33mAdd:     [36mAREA      [33mAdd Poll:    [36mAPOLL
+   [33mOutbound Dir:  [36mDIR       [33mDelete:  [36mDAREA     [33mDelete Poll: [36mDPOLL <address>
+   [33mDir:  [36mDIR <file spec>    [33mList:    [36mLAREAS    [33mList Polls:  [36mPOLLFILES [35m-or- [36mPF
+
+ [0;32mLogging Utilities ------------- Other Manual Utilities ----------POLLING-----
+ [1;33mView:    [36mLOG      [33mForums: [36mLISTAREAS    [33mRescan Forums: [36mRESCAN   [33mList: [36mLPOLL
+ [33mDelete:  [36mDELLOG   [33mZones:  [36mLISTZONES    [33mRepeat Last cmd: [36mRE     [33mPoll: [36mPOLL
+                   [33mDelete Mail: [36mDMAIL   [33mDBSMail Version: [36mDBSVER [33mPoll: [36mALLPOLL
+} T Mainmenu ANSI
+
+
+VIEWPRMT {[0m
+[1mYour Selection or X to exit ? } T NodeView prompt
+
+
+VIEWANS {[0m[2J[1;33;44mฺฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฟ[0m
+[1;33;44mณ  [37mDBSMail NodeView V1.00                 [36m(C)1994 DachshBoard Software [33mณ[0m
+[1;33;44mณ                                                                      ณ[0m
+[1;33;44mณ              [41mฺฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฟ[0;34m฿฿[1;37;44m             [33mณ[0m
+[1;33;44mภฤฤฤฤฤฤฤฤฤฤฤฤฤฤ[41mด                                       ร[30;40mฤฤ[33;44mฤฤฤฤฤฤฤฤฤฤฤฤฤู[0m
+               [1;33;41mณ       [36mA[37m)ddress by address look up     [33mณ[0m
+               [1;33;41mณ       [36mN[37m)ame of BBS system look up     [33mณ[0m
+               [1;33;41mณ       [36mS[37m)ysOp name look up             [33mณ[0m
+               [1;33;41mณ                                       ณ[0m
+               [1;33;41mณ       [36mX[37m) Exit            [36m?[37m) Help      [33mณ[0m
+               [1;33;41mณ                                       ณ[0m
+               [1;33;41mภฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤู[0m
+} T Nodeview ANSI
+
+
+DBSEML {[0m
+
+[1mYou just received a [32mnetmail [37mmessage from [36m%s[37m.
+
+} T NetMail Notify
+
+
+DBSFRM {[0m
+
+[1mYou just received a [32mforum [37mmessage from [36m%s
+[37min a forum called [36m%s[37m.
+
+} T Forum Notify
+
+
+DFHEADER {
+
+
+   This is your notification of DBSFIX, the following was preformed.
+
+} T DBSFix header notify message
+
+
+DFDETAIA {%20s ............. Added
+} T DBSFix detail line add
+
+
+DFDETAIC {%20s ............. Already connected
+} T DBSFix detail line connected
+
+
+DFDETAIR {%20s ............. Removed
+} T DBSFix detail line removed
+
+
+DFDETAIO {%20s ............. Not connected
+} T DBSFix detail line not connected
+
+
+DFDETAIN {%20s ............. Non-existant
+} T DBSFix detail line non-existant
+
+
+DFDETAIF {%20s ............. Forwarded
+} T DBSFix detail line forwarded
+
+
+DFTAILER {
+
+  Thanks for using DBSFix if you have questions please contact SysOp
+  VIA: NetMail. I will be glad to answer any questions you have.
+
+} T DBSFix tailer message
+
+
+DFBADPSS {
+
+  Sorry your PASSWORD was not correct! Please check it and try again.
+
+  If you need help please NetMail SysOp and I will be glad to help you!
+
+} T DBSFix BAD password message
+
+
+HELPAFIX {
+
+	DBSFix works just like the all to well known Areafix. You send a 
+Netmail to DBSFix or Areafix placing your password in the subject 
+field. Then with the body of the message you can add areas by listing
+their names preseded with a '+' or remove them by preceding their 
+names with a '-'. For example:
+
+To: Areafix  
+From: Sysop
+Subject: password
+
+
+************************ MESSAGE STARTS ************************
++PLANES
+-CARS
+---
+************************ MESSAGE  ENDS  ************************
+
+
+Notice the --- on the last line this tells areafix that anything that
+may follow this line is not to be looked at...
+
+After DBSFix receives your message will will return you a message
+that will tell you that PLANES in eather CONNECTED or REQUEST FORWARED.
+It might also say that AREA DOES NOT EXIST this would tell you that
+eather you miss typed it or the system does not offer this area.
+
+You would also in that same message have a nother line telling you 
+that CARS was REMOVED or was NOT CONNECTED.. REMOVED meaning that
+you will no longer be passed mail attached to that echo. NOT CONNECTED
+means that the area you requested was NOT CONNECTED and their for
+nothing was done..
+
+If you have any question please send me NetMail and I will be
+glad to answer then for you. 
+
+SysOp 
+
+} T Help message for DBSFix
+
+
+POLLWAIT {[0;1;37m  Address to poll      Tries left
+  -------------------------------------
+[0;1;33m} T Polls Waiting Header
+
+
+POLLADDR {[0;1;33m  %-20s %d
+} T Address listing.
+
+
+STOPHELP {
+
+[0;1;37mTo stop an active autopoll you must follow this command with
+[0;1;37ma address that is listed with the "ACTIVE" command.
+
+[0;1;37mUsage: stop 1:124/1209
+
+} T Stop command help
+
+
+ALREADYP {[0;1;31m
+
+This address already has a poll in the queue, and each address 
+can only have one in the queue at a time. 
+
+} T Already in polling queue message
+
+
+CLEAREDQ {[0;1;37m
+
+Polls entered with POLL have been removed.
+
+} T Queue Polls Cleared Message
+
+
+POLLHELP {
+
+[0;1;37mThis command will send a single poll to a system address. It will
+[0;1;37monly attempt to send any such poll once reguardless of the status
+[0;1;37mof this poll.
+
+[0;1;37mIf you are trying to poll a system more the once use the APOLL 
+[0;1;37mcommand to setup a Auto Poll that will let you configure the amount
+[0;1;37mof attemped calls made to a system.
+
+[0;1;36mUsage: POLL <address>
+
+} T Poll help screen
+
+
+DISPAREA {[36m[1m
+Message#                FEED:             ADDRESS:            MHS Addr: A
+ออออออออ ออออออออออออออออออออ ออออออออออออออออออออ ออออออออออออออออออออ อ[36m[1m} T LISTAREAS Header
+
+
+DAREADET {%s  %20s %20s %20s %s} T LISTAREAS Detail line
+
+
+CONTLIST {
+Press <ENTER> to continue, <X> Exit, <#> Go back # many
+(NOTE: -20 will skip forward 20. 20 will skip back 20)
+} T Continue listareas command
+
+
+LISTEXPT {[0;1;33mPREFIX:%s NAME:%s DESC:%s
+} T ListExp Command Detail
+
+
+HELPAOLL {
+[0;1;36mAPOLL <Address> HH:MM:SS MM/DD/YY SMTWTFS [<tries>]
+
+[0;1;36mExample: APOLL 1214:214/1 03:00:00 ALL S-T-TFS 5
+[0;1;37m* This example would poll 1214:214/1 at 3:00am on Sun,Tue,Thu,Fri,Sat.
+[0;1;37m  till success or 5 tries was attempted.
+} T APOLL Command Help
+
+
+HELPDOLL {
+[0;1;36mDelete Poll File: DPOLL <number>
+
+[0;1;37mUsing the POLLFILES command you can view the poll files and their numbers
+[0;1;37mput that number following the DPOLL command to remove a poll file.
+} T DPOLL Command Help
+
+
+CHEAT1 {[0;1;37m
+Logging Set...
+} T Cheat Command One
+
+
+CHEAT2 {[0;1;37m
+Logging-2 Set ...
+} T Cheat Command Two
+
+
+CHEAT3 {[0;1;37m
+On-line speed set ...
+} T Cheat Command Three
+
+
+CHEAT4 {[0;1;37m
+Off-line Speed set ...
+} T Cheat Command Four
+
+
+CHEATERR {
+
+[0;1;31mInvalidate Cheating Command!
+
+[0;1;37m1 = Set Logging Level
+[0;1;37m2 = Set Logging Level 2
+[0;1;37m3 = On-line Tossing Speed
+[0;1;37m4 = Off-Line Tossing Speed
+
+} T Cheat Error/Help Screen
+
+
+ADDAREAS {
+[0;1;36mAdd area: AREA <area name> <to address>
+} T Add Area Help Screen
+
+
+RECORDOK {[0;1;37m
+Record Added.
+} T Record Added Message
+
+
+RECORDEX {[0;1;31m
+Record Exist.
+} T Record Exist Message
+
+
+RECORDDE {[0;1;37m
+Record Deleted.
+} T Record Deleted Message
+
+
+RECORDNF {[0;1;31m
+Record Not Found.
+} T Record Not Found Message
+
+
+RECORDUP {[0;1;37m
+Record updated.
+} T Record updated
+
+
+RECORDCN {[0;1;31m
+Record Canceled ...
+} T Record canceled 
+
+
+LOGHEAD {[0;1;37m
+  Date     Time   Address               Status
+ออออออออออออออออออออออออออออออออออออออออออออออออออออออออออออออออออออออออออออออออ
+[0;1;33m} T Log Header/Banner
+
+
+LOGINUSE {[0;1;31m
+Log in use ...
+} T Log in use message
+
+
+LOGNORM {[0;1;31m
+Could not remove logfile ...
+} T Could not remove log message
+
+
+LOGRMOK {[0;1;37m
+Log file was removed ...
+} T Could not remove log message
+
+
+LOGNONE {[0;1;31m
+Their is no log-file ...
+} T No log file message
+
+
+HELPDREA {
+[0;1;36mDelete area: DAREA <area name> <to address>
+} T DAREA Command Help
+
+
+HELPLODE {
+[0;1;36mlist node entries: LNODE <from address> <to address>
+} T LNODE Command Help
+
+
+LNODEBAN {[0;1;37m
+Flags = CRASH ZONE REGION HOST HUB
+        Address FLAGS Phone Number      SysOp             BBS Name
+อออออออออออออออ อออออ อออออออออออออออออ อออออออออออออออออ อออออออออออออออออ
+[0;1;33m} T LNODE Banner/Header
+
+
+HELPDODE {
+[0;1;36mlist node entries: DNODE <address>
+} T DNODE Command Help
+
+
+DELADDR1 {[0;1;37m
+Address deleted.
+} T DNODE Address Deleted
+
+
+DELADDR2 {[0;1;31m
+No such address found.
+} T DNODE No Such Address
+
+
+AROUTE1 {[0;1;37m
+
+Address path to route
+Examples: 1:* -or- 1:124/* :  } T Path to route
+
+
+AROUTE2 {[0;1;37m
+Address path to route: } T AROUTE To route prompt
+
+
+MAILTYPE {[0;1;37m
+Mail type (C=Crash,H=Hold,N=Normal,S=Special) X=Cancel: } T AROUTE Mail type
+
+
+LROUTE1 {[0;1;37m
+Press <ENTER> to Continue. S=Stop} T AROUTE Continue Prompt
+
+
+LROUTE2 {[0;1;31m
+No records found ...
+} T LROUTE No record found 
+
+
+DROUTE1 {
+[0;1;36mDeleted routed record : DROUTE <route address>
+} T DROUTE Command Help
+
+
+LPOLL1 {[0;1;33m
+Poll #%d: %s
+} T LPOLL Command output
+
+
+LPOLL2 {[0;1;31m
+No polls in the queue.
+} T LPOLL No Polls in queue
+
+
+LPOLL3 {
+[0;1;37mList poll requests: lpoll
+} T LPOLL command help
+
+
+APHELP {
+[0;1;36mAdd password: AP <address> <password>
+} T AP Command Help
+
+
+APERROR {[0;1;31m
+Error can't insert or update password record..
+} T AP Command Error
+
+
+APUPDATE {[0;1;37m
+Record updated.
+} T AP Command updated message
+
+
+APRADDED {[0;1;37m
+Record added.
+} T AP Record added 
+
+
+DPHELP {
+[0;1;36mDelete password: DP <address>
+} T DP Help
+
+
+DPNOTFND {[0;1;31m
+Password record not found.
+} T DP Record not found
+
+
+DPDELOK {[0;1;37m
+Password record deleted.
+} T DP Record removed
+
+
+LPHELP {
+[0;1;36mList passwords: LP
+} T LP Command Help
+
+
+LPHEAD {[0;1;37m
+Password   - Address
+ออออออออออ	  ออออออออออออออออออออ[0;1;33m} T LP Banner/Header
+
+
+LPDETAIL {[0;1;33m
+%10s   %u:%u/%u.%u} T LP Detail
+
+
+LPDONE {[0;1;37m
+End of list.
+} T LP End of list
+
+
+LPEMPTY {[0;1;31m
+Password database is empty.
+} T LP Empty database message
+
+
+ANADDRE {
+[0;1;36mAdd number edit: AN <from> <to>
+} T AN Command Help
+
+
+ANERROR {[0;1;31m
+Error can't insert or update number edit record..
+} T AN Error message
+
+
+ANUPDOK {[0;1;37m
+Record updated.
+} T AN Updated OK
+
+
+ANADDOK {[0;1;37m
+Record added.
+} T AN Added OK
+
+
+DNHELP {
+[0;1;36mDelete number edit: DN <from>
+} T DN Command Help
+
+
+DNNOFND {[0;1;31m
+Record not found.
+} T DN Record not found message
+
+
+DNDELOK {[0;1;37m
+Record deleted.
+} T DN deleted record
+
+
+LNHELP {
+[0;1;36mList number edits: LN 
+} T NL Command Help
+
+
+LNHEAD {[0;1;37m
+Number from          - Number to
+ออออออออออออออออออออ   ออออออออออออออออออออ
+[0;1;33m} T LP Header/Banner
+
+
+LNDETAIL {[0;1;33m
+%20s   %-20s} T LN Command detail
+
+
+LNENDBN {[0;1;37m
+End of list.
+} T LN End of listing
+
+
+LNEMPTY {[0;1;31m
+Number edit database empty.
+} T LN Empty Database
+
+
+ENTRADDR {[0;1;37m
+Address entered: %s} T Address entered
+
+
+CRASHOK {[0;1;37m
+Crash mail ok ...
+} T Crash mail ok
+
+
+CRASHNO {[0;1;37m
+No crash mail accepted ...
+} T No crash mail accepted
+
+
+HOLDOK {[0;1;37m
+Hold mail for system to poll ...
+} T HOLD Mail Information
+
+
+NORMALOK {[0;1;37m
+System calls at mail hour(s) ...
+} T NORMAL Mail Information
+
+
+SPECIALK {[0;1;37m
+Special Mail System ...
+} T Special Mail Information 
+
+
+STARTSHR {[0;1;37m
+Start of mail hour(s) (HH:MM:SS) : } T Special Starting Hour
+
+
+ENDSHR {[0;1;37m
+End of mail hour(s)   (HH:MM:SS) : } T Special Ending Hour
+
+
+NOTHOURS {[0;1;31m
+
+Invalid time format, you must enter a validate time
+in the format of HH:MM:SS. Hours are kept in a 24 hr
+cycle. There for 3pm os 15:00:00.
+} T Not valid hours
+
+
+INVALID {[0;1;31m 
+Invalid entry, please try again...
+} T Invalid entry
+
+
+MUSTDEL {[0;1;31m
+You must deleted a route and re-add, you can not update
+a route. 
+} T Must deleted this record
+
+
+MAXCALLS {[0;1;37m
+Max number of attempred calls : } T Max calls prompt
+
+
+NODEBAN {[0;1;37m
+Flags = CRASH ZONE REGION HOST HUB
+        Address FLAGS Phone Number      SysOp             BBS Name
+อออออออออออออออ อออออ อออออออออออออออออ อออออออออออออออออ อออออออออออออออออ[0;1;33m} T Nodelist Banner/Header
+
+
+NODELDT {[0;1;33m
+%15s %s%s%s%s%s %-17s %-17s %-17s} T NODELIST command detail
+
+
+NOQUEUEF {[0;1;31m
+No queue files found.
+} T No queue files
+
+
+ONLINEH {[0;1;37m
+ Line Status               Network Address    Timeout
+อออออออออออออออออออออออออออออออออออออออออออออออออออออออออ
+[0;1;33m} T Status Header/Banner
+
+
+ONLINED {[0;1;33m  %02d %-20s %-20s  %d
+} T Online detail
+
+
+ONLINEBG {[0;1;33m  BG %-20s %-20s
+} T On-line background
+
+
+ONLINET {[0;1;37m%d DBSMail user(s) on-line.
+End of line.
+} T User on-line message
+
+
+BYEBYENH {[31m[1m
+
+
+SORRY WE ARE NOT TAKING HUMAN CALLERS ON THIS LINE RIGHT NOW
+WE ARE ACCEPTING ONLY MAIL CALLS.. PLEASE TRY AGAIN LATER!
+
+
+} T ByeBye message call not allowed
+
+
+NOVIEW { 
+
+Sorry there was nothing listed with that information!
+
+} T Nodeview Search Failed
+
+
+LEVEL4 {}
+
+ Text for the tear line, the "---" line above the origin line of your
+ outgoing mail. Leave it blank to show DBSMail and its version.
+
+TEARLINE {} S 75 Tear line text
+
+LEVEL6 {}
+
+
+DBSFORM1 {[0m
+[0;1;36m DBSMail settings, page 1 of 4: [0;1;37mYour system
+
+[0;1;37m Origin line            [0;1;33m???????????????????????????????????????????????
+[0;1;37m Tear line              [0;1;33m????????????????????????????????????????????????????
+[0;1;37m Non-Fido mail goes to  [0;1;33m????????????????????????????
+[0;1;37m Allow non-Fido formats [0;1;33m???
+[0;1;37m Hidden address 1       [0;1;33m????????????????????
+[0;1;37m Hidden address 2       [0;1;33m????????????????????
+[0;1;37m Hidden address 3       [0;1;33m????????????????????
+[0;1;37m Exporter prefix        [0;1;33m???
+[0;1;37m Exporter name          [0;1;33m???????????????
+[0;1;37m Exporter description   [0;1;33m????????????????????????????????????
+[0;1;37m Example address        [0;1;33m???????????????????????????????????????
+[0;1;37m Show logon message     [0;1;33m???
+[0;1;37m Key for logon message  [0;1;33m???????????????
+[0;1;37m Mailer sensing message [0;1;33m??????????????????????????????????????
+[0;1;37m Cancel key (ASCII)     [0;1;33m???
+
+[0;1;37m Done                   [0;1;33m?????[0;1;37m  SAVE or QUIT (Ctrl-G saves, Ctrl-O quits)
+
+ [0;1;31m!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!![0;1;37m} T Settings form, page 1
+
+
+DBSFORM2 {[0m
+[0;1;36m DBSMail settings, page 2 of 4: [0;1;37mFolders and log
+
+[0;1;37m Inbound folder         [0;1;33m???????????????????????????????????????
+[0;1;37m Outbound folder        [0;1;33m???????????????????????????????????????
+[0;1;37m Outbound packets       [0;1;33m???????????????????????????????????????
+[0;1;37m MHS outbound folder    [0;1;33m????????????????????????????????????
+[0;1;37m MHS reject folder      [0;1;33m????????????????????????????????????
+[0;1;37m Log file               [0;1;33m?????????????????????????????????????????????
+[0;1;37m Logging level          [0;1;33m?????
+[0;1;37m Logging level 2        [0;1;33m?????
+[0;1;37m Max characters a row   [0;1;33m?????
+[0;1;37m Dupes remembered       [0;1;33m?????
+
+[0;1;37m Done                   [0;1;33m?????[0;1;37m  SAVE or QUIT (Ctrl-G saves, Ctrl-O quits)
+
+ [0;1;31m!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!![0;1;37m} T Settings form, page 2
+
+
+DBSFORM3 {[0m
+[0;1;36m DBSMail settings, page 3 of 4: [0;1;37mCalling
+
+[0;1;37m Default mail type      [0;1;33m??????
+[0;1;37m Seconds between calls  [0;1;33m?????
+[0;1;37m Kicking interval       [0;1;33m????
+[0;1;37m Timer, on-line         [0;1;33m???
+[0;1;37m Timer, off-line        [0;1;33m???
+[0;1;37m Auto ENTER timer       [0;1;33m????
+[0;1;37m Dial string            [0;1;33m???????????????????
+[0;1;37m After the number       [0;1;33m???????????????????
+[0;1;37m First modem channel    [0;1;33m??
+[0;1;37m Last modem channel     [0;1;33m??
+[0;1;37m No callers on channel  [0;1;33m??
+[0;1;37m No humans from         [0;1;33m????????
+[0;1;37m No humans until        [0;1;33m????????
+[0;1;37m Key to allow anyway    [0;1;33m???????????????
+[0;1;37m Highest speed          [0;1;33m??????????
+[0;1;37m Modem flags            [0;1;33m????????????????????
+
+[0;1;37m Done                   [0;1;33m?????[0;1;37m  SAVE or QUIT (Ctrl-G saves, Ctrl-O quits)
+
+ [0;1;31m!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!![0;1;37m} T Settings form, page 3
+
+
+DBSFORM4 {[0m
+[0;1;36m DBSMail settings, page 4 of 4: [0;1;37mKeys and charges
+
+[0;1;37m Key to write netmail   [0;1;33m???????????????
+[0;1;37m Key for attachments    [0;1;33m???????????????
+[0;1;37m Key for receipts       [0;1;33m???????????????
+[0;1;37m Key for file requests  [0;1;33m???????????????
+[0;1;37m Charge a message       [0;1;33m??????
+[0;1;37m Charge an attachment   [0;1;33m??????
+[0;1;37m Charge a K attached    [0;1;33m??????
+[0;1;37m Charge a receipt       [0;1;33m??????
+
+[0;1;37m Done                   [0;1;33m?????[0;1;37m  SAVE or QUIT (Ctrl-G saves, Ctrl-O quits)
+
+ [0;1;31m!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!![0;1;37m} T Settings form, page 4
+

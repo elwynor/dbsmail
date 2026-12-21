@@ -1,0 +1,4 @@
+; Filename: DBSMAIL_LIB.DEF
+LIBRARY DBSMAIL.DLL
+EXPORTS
+    init__dbsmail=_init__dbsmail	@1

@@ -1,0 +1,151 @@
+=INDEX
+DBSMail editor help.  HELP <command> for one command, SETUP for a walk
+through of what must be set before mail can flow.  ?? lists the commands
+the menu screen lacks.  X leaves the editor.
+
+Topics: BADPASS AP AN ANODE AROUTE HOST INSECURE LISTEN AREA ALLOW APOLL POLL
+        SET FORM EDITKEY STATUS LOG DIR DMAIL FREQDIR FREQ HATCH TIC
+        AREAIMPORT PKTINFO MSGDIR MAINT RESCAN
+=SETUP
+Do these in order.  Steps 1-6 are needed to exchange mail.
+
+1. Your address.  One entry per network, up to ten:
+     SET ZONEN01 1,FidoNet,1:124/7034,N
+   (zone, network name, your address, Y/N: may users use their User-ID
+   or alias as their name in netmail).  Remove the sample entries.
+2. Your origin line:   SET ORIGIN My Board - telnet my.board.example
+3. Folders are made under your server folder at start-up.  To keep them
+   elsewhere use SET INBND, SET OUTBND, SET OUTPKTS and SET LOGFILE, then
+   restart.
+4. Your uplink's password:   AP 1:124/1 secret
+5. How to reach the uplink:  HOST 1:124/1 uplink.example 24554
+   To let it call you:       LISTEN 24554
+6. Echo areas.  For each one:
+     a) in the Forum editor give the forum the echo address
+          DBS:AREANAME 1:124/7034 N
+     b) here, link the area to the uplink:   AREA AREANAME 1:124/1
+   LISTAREAS shows the forums that are linked.  Then RESCAN.
+Test it: POLL 1:124/1, then STATUS and LOG.
+
+Optional afterwards: AROUTE (send netmail through the uplink), APOLL
+(scheduled calls), SET ALLOW01 (AreaFix allow lists), FREQDIR (let others
+request files), TIC (file echoes), SET FREQKEY and EDITKEY (access).
+=FORM
+FORM [1-4]   the settings, a page at a time, on one screen (ANSI users):
+             1 your system, 2 folders and log, 3 calling, 4 keys and charges.
+Move with the arrow keys or TAB; type SAVE or QUIT in Done (Ctrl-G saves,
+Ctrl-O quits).  A field that SET would refuse is refused here too.
+=AP DP LP PASSWORD
+AP <address> <password>    add the session and packet password for a system
+DP <address>               delete it          LP   list them
+Without a password a system's mail is not handed over unless INSECURE ON.
+=AN DN LN PHONE
+AN <old> <new>             dialing translation       DN delete    LN list
+=ANODE DNODE LNODE NODELIST
+ARC and PAK nodediffs are no longer supported (legacy formats): use ZIP.
+ANODE adds a system that is not in the nodelist.  DNODE deletes, LNODE lists.
+=AROUTE DROUTE LROUTE ROUTE
+AROUTE asks which addresses to route (such as 1:* or 1:124/*), where to
+send them and the mail type.  LROUTE lists, DROUTE <address> deletes.
+=HOST LHOST DHOST
+HOST <address> <host name or IP> [port] [minutes]    how to call by TCP/IP
+Port is 24554 unless given.  Minutes sets how often to call; 0 is never.
+LHOST lists, DHOST <address> removes.
+=BADPASS
+BADPASS HANGUP (default) refuses a caller with a wrong password.
+BADPASS ACCEPT takes their mail into the UNSECURE folder and sends them
+nothing.  Both are logged.
+=INSECURE
+INSECURE <address> ON|OFF  allow a system with no password.  Off by default;
+use it only for a system that cannot do passwords.
+=LISTEN MAXIN MAXOUT
+LISTEN <port>|OFF   answer BinkP calls
+MAXIN <1-6>   MAXOUT <1-6>   calls at the same time
+=AREA DAREA LAREAS LISTAREAS AREAFIX
+AREA <name> <address>      send this area to that system
+DAREA <name> <address>     stop sending it
+LAREAS                     areas and who takes them
+LISTAREAS                  the same, with your linked forums
+=ALLOW
+SET ALLOW01 <list file>,<uplink>  then ALLOW: areas a downlink may ask
+AreaFix for that you do not carry yet; the request goes to that uplink.
+=APOLL DPOLL PF POLLFILES
+APOLL <address> HH:MM:SS MM/DD/YY|ALL SMTWTFS [tries]
+Example: APOLL 1:124/1 03:00:00 ALL S-T-TFS 5
+PF lists the schedules, DPOLL <address> removes one.
+=POLL ALLPOLL LPOLL ACTIVE STOP CLEARPOLLS
+POLL <address>   call now     ALLPOLL   call all     LPOLL   waiting calls
+STOP <address>   drop a waiting call      CLEARPOLLS   drop those entered with POLL
+=SET
+SET              list settings      SET <start of name>   some of them
+SET <name> <value>                  SET <name> BLANK | DEFAULT
+Settings made here override the module's option file.
+=EDITKEY
+EDITKEY <key>|NONE   who may use this editor (changing it needs MASTER)
+=STATUS DIR LOG DELLOG DMAIL
+STATUS  calls and lines     DIR [spec]  waiting outbound files
+LOG     end of the log      DELLOG      delete it
+DMAIL <address>   set aside the mail waiting for a system
+=FREQDIR DFREQDIR LFREQ
+FREQDIR <folder> [password]   open a folder to file requests
+DFREQDIR <folder>             close it        LFREQ   list them
+A folder with no password is open to every system that connects.
+=FREQ
+To request files, e-mail  DBS:FREQ@zone:net/node  with one file name per
+line, with !password after it if one is needed.  SET FREQKEY limits who may.
+=HATCH
+E-mail DBS:HATCH with the file attached and one receiving address per line.
+Needs the HATCH or SYSOP key.
+=TIC DTIC LTIC TICNOW TICFILES TICDUP
+TIC <area> <library> [A|U] [password]   post that file echo to a library,
+approved or unapproved.  The library must exist already.
+DTIC <area>   remove     LTIC   list     TICNOW   look now
+The inbound is also checked every minute.  Bad files go to INBOUND\BADTIC.
+TICFILES ON|OFF   turn file echoes off if you do not use File Libraries
+TICDUP <mode>     when the file name is already in the library:
+   RENAMENEW  keep both, the new one as NAME~1 (the default)
+   RENAMEOLD  keep both, the older one becomes NAME~1
+   OVERWRITE  replace it          DENY  refuse the new one (BADTIC)
+=AREAIMPORT AREAEXPORT
+AREAIMPORT <file> [zone]   add the links in an AREAS.BBS file
+AREAEXPORT <file>          write one (never over an existing file)
+=PKTINFO
+PKTINFO <packet>   who each message in a packet is from and to
+=MSGDIR MSGNOW
+MSGDIR <folder> [zone]   send *.MSG netmail other programs leave there
+MSGDIR OFF               stop       MSGNOW   look now
+=SHWLOG LOGMSGOK NOCALLCN NOHSTIME NOHETIME NOHUMALW LOGON
+SET SHWLOG YES|NO, SET LOGMSGOK <key>     the DBSMail line shown at logon
+SET NOCALLCN <channel, hex; 0 off>        a channel kept for mail
+SET NOHSTIME 03:00:00, SET NOHETIME 04:00:00   when callers are refused
+SET NOHUMALW <key>                        who may still log on then
+=MHS MHSNOW MHSOUT ALLOWNFD NONFIDO
+SET MHSOUT <folder>      MHS (SMF-70) message files left here are sent to
+                         FidoNet.  Files with no extension, checked every
+                         minute, or MHSNOW.  Bad ones go to BADMHS.
+   To: Name @ zone:net/node    netmail        To: AREATAG    echo mail
+SET ALLOWNFD YES|NO      let mail use other address styles (user@host) ...
+SET NONFIDO <address>    ... and send it to this gateway system
+=DIAL AN DN LN STRTCHN ENDCHN PREDIAL POSTDIAL AUTOCR MODEM
+DIAL ON|OFF        place calls on modem or serial lines (off until set)
+SET STRTCHN <hex>, SET ENDCHN <hex>   which channels may dial out
+SET PREDIAL <text>, SET POSTDIAL <text>   before and after the number
+SET AUTOCR <seconds>   how often to prod the other end after CONNECT
+AN <start of number> <replacement>    "-" removes it, e.g. AN 1-214- -
+The number comes from the nodelist.  Systems with a HOST are not dialed.
+=MAINT
+Runs the daily upkeep now (it also runs with the nightly cleanup).
+=RESCAN
+Reads the forums again after you change echo addresses.
+=RE DBSVER LISTZONES
+RE repeats the last command.  DBSVER shows the version.  LISTZONES lists
+your addresses.
+=SPEED CHEAT MAXTIMER NONTIMER SENCING CHAR4SNC KICKOFF HIBAUD FLAGS
+MAXTIMER and NONTIMER: milliseconds a second spent tossing mail, with
+and without users on.
+CHEAT 1 <n> or CHEAT 2 <n> sets LOGLVL or LOGLVL2 until restart.
+CHEAT 3 <ms> or CHEAT 4 <ms> overrides either one
+until the next restart.  SENCING is the line a caller sees while DBSMail
+listens for a mailer; typing the CHAR4SNC character (88 = X) skips it.
+KICKOFF: seconds to wait when every dial-out line is busy.  HIBAUD and
+FLAGS are only reported to the other system.  All are changed with SET.

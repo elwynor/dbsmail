@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Filter Include="Source Files">
+      <UniqueIdentifier>{7c1f5b31-64b6-4e1e-8d2b-3a8c9eaf2b11}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Header Files">
+      <UniqueIdentifier>{7c1f5b32-64b6-4e1e-8d2b-3a8c9eaf2b12}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Resource Files">
+      <UniqueIdentifier>{7c1f5b33-64b6-4e1e-8d2b-3a8c9eaf2b13}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="DBSMAIL_EXP.DEF">
+      <Filter>Resource Files</Filter>
+    </None>
+    <None Include="DBSMAIL_LIB.DEF">
+      <Filter>Resource Files</Filter>
+    </None>
+    <ClInclude Include="DBSCRT.H">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="DBSMOD.H">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="DBSPROT.H">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="DBSRAR.H">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="DBSROUT.H">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="DBSTOSS.H">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="DBSTYPES.H">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="DBSZIP.H">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClCompile Include="DBSMAIL.C">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="DBSTOSS.C">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="DBSROUT.C">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="DBSZIP.C">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="DBSARC.C">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="DBSARJ.C">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="DBSLHA.C">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="DBSZOO.C">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="DBSSQZ.C">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="DBSHYP.C">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="DBSLIM.C">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="DBSDWC.C">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="DBS7Z.C">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="DBSRAR.C">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="DBSRAR20.C">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="DBSRAR29.C">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="DBSRAR50.C">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="DBSPAK.C">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="DBSPROT.C">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="DBSCALL.C">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="DBSUTIL.C">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="DBSEDIT.C">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="DBSCRT.C">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="DBSFIND.C">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="DBSNEWNL.C">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+  </ItemGroup>
+</Project>
