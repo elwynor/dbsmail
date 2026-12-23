@@ -1,6 +1,6 @@
 /****************************************************************************
  *                                                                          *
- *   DBSMail - FidoNet mailer / tosser for Worldgroup               v2.10d  *
+ *   DBSMail - FidoNet mailer / tosser for Worldgroup               v2.10e  *
  *                                                                          *
  *   DBSDWC.C - unpacking DWC mail bundles                                  *
  *                                                                          *

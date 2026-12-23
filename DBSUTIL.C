@@ -1,6 +1,6 @@
 /****************************************************************************
  *                                                                          *
- *   DBSMail - FidoNet mailer / tosser for Worldgroup               v2.10d  *
+ *   DBSMail - FidoNet mailer / tosser for Worldgroup               v2.10e  *
  *                                                                          *
  *   DBSUTIL.C - polls, nightly upkeep, files, online settings, nodelist use*
  *                                                                          *

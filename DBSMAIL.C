@@ -1,6 +1,6 @@
 /****************************************************************************
  *                                                                          *
- *   DBSMail - FidoNet mailer / tosser for Worldgroup               v2.10d  *
+ *   DBSMail - FidoNet mailer / tosser for Worldgroup               v2.10e  *
  *                                                                          *
  *   DBSMAIL.C - module start-up and the inbound toss task                  *
  *                                                                          *
@@ -25,6 +25,8 @@
  ****************************************************************************/
 
 /*
+   2.10e: the allow list build gives back its database block when a list
+   cannot be opened.
    2.10d: a packet is removed only when every message in it has been
    imported, was already here, or has been saved for later; a message is
    remembered as seen only once it has been imported.
@@ -2016,6 +2018,9 @@ dbsAllowBuild(VOID)
             }
             if ((f=fopen(value,FOPRA)) == NULL) {
                 writetolog("Allow list not found",value);
+                if (pass == 1) {
+                    dfaRstBlk();
+                }
                 return(-1);
             }
             lists++;

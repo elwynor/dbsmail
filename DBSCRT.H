@@ -1,6 +1,6 @@
 /****************************************************************************
  *                                                                          *
- *   DBSMail - FidoNet mailer / tosser for Worldgroup               v2.10d  *
+ *   DBSMail - FidoNet mailer / tosser for Worldgroup               v2.10e  *
  *                                                                          *
  *   DBSCRT.H - the C library names, for V10 (Visual C) only            *
  *                                                                          *

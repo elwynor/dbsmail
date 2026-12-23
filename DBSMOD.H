@@ -1,6 +1,6 @@
 /****************************************************************************
  *                                                                          *
- *   DBSMail - FidoNet mailer / tosser for Worldgroup               v2.10d  *
+ *   DBSMail - FidoNet mailer / tosser for Worldgroup               v2.10e  *
  *                                                                          *
  *   DBSMOD.H - shared between the module's source files                    *
  *                                                                          *
@@ -27,7 +27,7 @@
 #ifndef __DBSMOD_H
 #define __DBSMOD_H
 
-#define VERSION   "2.10d"
+#define VERSION   "2.10e"
 
 #define CLRCMD    "\x1b[0;1;36m"       /* editor colours: commands        */
 #define CLRSET    "\x1b[0;1;33m"       /* settings                        */
